@@ -6,7 +6,7 @@ CSTGF limits how far a receiver moves toward a prediction when clock and positio
 
 ## Run one trajectory
 
-Use 64-bit Python 3.10.16 on a CPU. From the repository root, run
+This example runs without a separate data download. Use 64-bit Python 3.10.16 on a CPU. From the repository root, run
 
 ```bash
 python -m pip install -r CSTGF/requirements/basic.txt
@@ -22,9 +22,21 @@ Temporal RMS error  86.703 mm
 
 These are scores for one trajectory. The example prints them without saving any files.
 
+## Download the data
+
+Download the [data folder from Baidu Netdisk](https://pan.baidu.com/s/1ndNlBxUqkR7GnJECJdVDsw?pwd=2026) (access code `2026`) before running `--check`, the clock replay or the full experiments.
+
+Place the folder at `CSTGF/data/` and keep the `.gz` files compressed. Verify the [inputs](CSTGF/DATA.md) from the repository root.
+
+```bash
+python CSTGF/run_sagin.py --check
+```
+
+The command prints `Checksums verified` on success.
+
 ## Run the experiments
 
-The [inputs](CSTGF/DATA.md) are included. The full run trains the models and saves the simulation, transfer and replay results under `CSTGF/results/`.
+The full run trains the models and saves the simulation, transfer and replay results under `CSTGF/results/`.
 
 ```bash
 python -m pip install -r CSTGF/requirements.txt
