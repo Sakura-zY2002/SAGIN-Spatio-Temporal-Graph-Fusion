@@ -1,0 +1,5 @@
+# Controlled experiments, training and the full workflow. Python 3.10.16.
+# The reference run used a CPU with PyTorch 2.7.1+cu128.
+-r requirements/basic.txt
+torch==2.7.1
+networkx==3.4.2
